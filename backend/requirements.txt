@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+scikit-learn
+tensorflow
+pandas
+numpy
+h5py
+pydantic

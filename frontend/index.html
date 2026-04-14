@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Level AI Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: "#6366f1",
+                        darkbg: "#0f172a"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a 60%);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .input-glass {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+        }
+        .input-glass:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10 font-sans">
+
+    <div class="max-w-7xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="text-center space-y-2 mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400 pb-2">
+                <i class="fa-solid fa-brain mr-2"></i> Artificial Neural Network
+            </h1>
+            <p class="text-slate-400 text-lg">Stress Level Prediction Dashboard</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Input Form -->
+            <div class="glass rounded-2xl p-6 lg:col-span-1 shadow-2xl">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center">
+                    <i class="fa-solid fa-sliders text-indigo-400 mr-3"></i> Patient Data
+                </h2>
+                
+                <form id="prediction-form" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Age</label>
+                            <input type="number" id="Age" value="25" class="input-glass w-full rounded-lg p-2 text-sm" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Social Media (hrs)</label>
+                            <input type="number" id="Social_Media_Usage" value="3" class="input-glass w-full rounded-lg p-2 text-sm" required step="any">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Sleep Hours</label>
+                            <input type="number" id="Sleep_Hours" value="7" class="input-glass w-full rounded-lg p-2 text-sm" required step="any">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Work/Study Hours</label>
+                            <input type="number" id="Work_Study_Hours" value="8" class="input-glass w-full rounded-lg p-2 text-sm" required step="any">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Physical Activity</label>
+                        <select id="Physical_Activity" class="input-glass w-full rounded-lg p-2 text-sm">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High" selected>High</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <p class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Symptoms / History</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="text-center">
+                                <label class="block text-[10px] text-slate-400 mb-1">Anxiety</label>
+                                <select id="Anxiety" class="input-glass w-full rounded-lg p-1 text-xs">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="text-center">
+                                <label class="block text-[10px] text-slate-400 mb-1">Depression</label>
+                                <select id="Depression" class="input-glass w-full rounded-lg p-1 text-xs">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="text-center">
+                                <label class="block text-[10px] text-slate-400 mb-1">Burnout</label>
+                                <select id="Burnout" class="input-glass w-full rounded-lg p-1 text-xs">
+                                    <option value="0" selected>No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg py-3 mt-2 transition-all shadow-[0_0_15px_rgba(79,70,229,0.4)]">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Predict Stress Level
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column: Results & Metrics -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Prediction Result Card -->
+                <div class="glass rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between text-center md:text-left shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-600 rounded-full blur-3xl opacity-20"></div>
+                    <div>
+                        <h3 class="text-xl text-slate-300 mb-2">Predicted Stress Level</h3>
+                        <p class="text-sm text-slate-400 max-w-sm">Based on the provided metrics, our ANN model calculates the overall stress level index.</p>
+                    </div>
+                    <div class="mt-6 md:mt-0">
+                        <div class="text-5xl md:text-7xl font-bold text-white tracking-tighter" id="prediction-result">
+                            --
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="glass rounded-xl p-5 text-center transition hover:-translate-y-1">
+                        <div class="text-sm text-slate-400 mb-1 border-b border-slate-700 pb-2">Status</div>
+                        <div class="text-lg font-bold mt-2" id="model-status">Loading...</div>
+                    </div>
+                    <div class="glass rounded-xl p-5 text-center transition hover:-translate-y-1">
+                        <div class="text-sm text-slate-400 mb-1 border-b border-slate-700 pb-2">MAE</div>
+                        <div class="text-xl tracking-wider text-cyan-400 mt-2" id="mae-val">--</div>
+                    </div>
+                    <div class="glass rounded-xl p-5 text-center transition hover:-translate-y-1">
+                        <div class="text-sm text-slate-400 mb-1 border-b border-slate-700 pb-2">MSE</div>
+                        <div class="text-xl tracking-wider text-cyan-400 mt-2" id="mse-val">--</div>
+                    </div>
+                    <div class="glass rounded-xl p-5 text-center transition hover:-translate-y-1">
+                        <div class="text-sm text-slate-400 mb-1 border-b border-slate-700 pb-2">R² Score</div>
+                        <div class="text-xl tracking-wider text-indigo-400 mt-2" id="r2-val">--</div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="glass rounded-2xl p-6 shadow-2xl w-full h-[350px] relative">
+                    <h3 class="text-lg font-medium text-slate-300 mb-4 absolute z-10"><i class="fa-solid fa-chart-line mr-2"></i>Actual vs Predicted (Test Sample)</h3>
+                    <canvas id="metricsChart"></canvas>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let chartInstance = null;
+
+        function updateChart(chartData) {
+            const ctx = document.getElementById('metricsChart').getContext('2d');
+            const labels = chartData.map((_, i) => `S-${i+1}`);
+            const actual = chartData.map(d => d.actual);
+            const predicted = chartData.map(d => d.predicted);
+
+            // Simple Linear Regression calculation for the Trend Line
+            const n = predicted.length;
+            let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+            for (let i = 0; i < n; i++) {
+                sumX += i;
+                sumY += predicted[i];
+                sumXY += i * predicted[i];
+                sumX2 += i * i;
+            }
+            const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+            const intercept = (sumY - slope * sumX) / n;
+            const trendLine = predicted.map((_, i) => slope * i + intercept);
+
+            if(chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Actual',
+                            data: actual,
+                            borderColor: 'rgba(56, 189, 248, 0.4)',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            pointRadius: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Predicted',
+                            data: predicted,
+                            borderColor: '#818cf8',
+                            backgroundColor: 'rgba(129, 140, 248, 0.1)',
+                            borderWidth: 3,
+                            pointRadius: 3,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Regression Line',
+                            data: trendLine,
+                            borderColor: '#f472b6', /* pink-400 */
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'top', 
+                            align: 'end', 
+                            labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 10 } } 
+                        }
+                    },
+                    scales: {
+                        y: { 
+                            grid: { color: 'rgba(255,255,255,0.05)' }, 
+                            ticks: { color: '#94a3b8' },
+                            min: 0, max: 10
+                        },
+                        x: { 
+                            grid: { display: false }, 
+                            ticks: { color: '#94a3b8', font: { size: 9 } } 
+                        }
+                    }
+                }
+            });
+        }
+
+        async function loadMetrics() {
+            try {
+                const response = await fetch('/metrics');
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('mae-val').innerText = data.mae.toFixed(3);
+                    document.getElementById('mse-val').innerText = data.mse.toFixed(3);
+                    document.getElementById('r2-val').innerText = data.r2.toFixed(3);
+                    
+                    let statusEl = document.getElementById('model-status');
+                    statusEl.innerText = data.status;
+                    if(data.status === "Good Fit") statusEl.className = "text-lg font-bold text-green-400 mt-2";
+                    else if(data.status === "Fair Fit") statusEl.className = "text-lg font-bold text-yellow-400 mt-2";
+                    else statusEl.className = "text-lg font-bold text-red-400 mt-2";
+                    
+                    updateChart(data.chart_data);
+                }
+            } catch(e) {
+                console.error("Failed to fetch metrics", e);
+            }
+        }
+
+        document.getElementById('prediction-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing...';
+            btn.disabled = true;
+
+            const payload = {
+                Age: parseFloat(document.getElementById('Age').value),
+                Sleep_Hours: parseFloat(document.getElementById('Sleep_Hours').value),
+                Work_Study_Hours: parseFloat(document.getElementById('Work_Study_Hours').value),
+                Social_Media_Usage: parseFloat(document.getElementById('Social_Media_Usage').value),
+                Physical_Activity: document.getElementById('Physical_Activity').value,
+                Anxiety: parseInt(document.getElementById('Anxiety').value),
+                Depression: parseInt(document.getElementById('Depression').value),
+                Burnout: parseInt(document.getElementById('Burnout').value)
+            };
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if(response.ok) {
+                    const data = await response.json();
+                    document.getElementById('prediction-result').innerText = data.predicted_stress_level.toFixed(2);
+                } else {
+                    alert("Prediction failed. Ensure model is trained.");
+                }
+            } catch(err) {
+                console.error(err);
+                alert("Server error. Check console.");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // Initialize
+        loadMetrics();
+    </script>
+</body>
+</html>
